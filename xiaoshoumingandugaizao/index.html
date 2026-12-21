@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小受敏感度改造系统如何操作_敏感度训练分级方案_体验者自查指南</title>
+<meta name="description" content="小受敏感度改造系统如何操作：从分级设定、节奏控制到反馈记录，一套可自查、可复盘的敏感度训练流程，附步骤说明、常见问题与体验者心得。">
+<meta name="keywords" content="小受敏感度改造系统,敏感度训练,分级操作,体验者自查,节奏控制">
+<meta property="og:title" content="小受敏感度改造系统如何操作">
+<meta property="og:description" content="一套可自查、可复盘的敏感度训练流程与分级操作说明。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#5b3bd6;
+  --brand-2:#8a6cf0;
+  --brand-soft:#efeaff;
+  --ink:#1d1b2e;
+  --ink-2:#4a4763;
+  --line:#e2dff0;
+  --bg:#f7f6fc;
+  --card:#ffffff;
+  --ok:#12a37a;
+  --warn:#d1781a;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(59,41,120,.10);
+  --shadow-sm:0 3px 10px rgba(59,41,120,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:6px}
+.wrap{width:min(100% - 2.4rem,var(--maxw));margin-inline:auto}
+
+/* ---------- 顶部 ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.05rem;letter-spacing:.01em;color:var(--ink)}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:36px;height:36px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:800;
+  box-shadow:var(--shadow-sm);
+}
+.logo-text small{display:block;font-weight:400;font-size:.68rem;color:var(--ink-2);letter-spacing:.06em}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.2rem;flex-wrap:wrap}
+.nav a{
+  padding:.45rem .7rem;border-radius:9px;font-size:.93rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.nav a:hover{background:var(--brand-soft);color:var(--brand);text-decoration:none}
+.nav-toggle{
+  display:none;margin-left:auto;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:.5rem .7rem;font-size:.9rem;color:var(--ink);cursor:pointer;
+  align-items:center;gap:.35rem;
+}
+.nav-toggle .bars{display:inline-block;width:16px;height:2px;background:var(--ink);position:relative}
+.nav-toggle .bars::before,.nav-toggle .bars::after{content:"";position:absolute;left:0;width:16px;height:2px;background:var(--ink)}
+.nav-toggle .bars::before{top:-5px}
+.nav-toggle .bars::after{top:5px}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(1200px 480px at 12% -10%,#dcd3ff 0%,transparent 62%),
+             radial-gradient(900px 420px at 92% 0%,#d7f2ec 0%,transparent 60%),
+             linear-gradient(180deg,#fdfcff,#f4f2fb);
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center;
+  padding:3.2rem 0 3rem;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:#fff;border:1px solid var(--line);color:var(--brand);
+  font-size:.8rem;letter-spacing:.06em;padding:.3rem .7rem;border-radius:999px;
+  box-shadow:var(--shadow-sm);
+}
+.hero h1{
+  font-size:clamp(1.65rem,3.4vw,2.5rem);line-height:1.3;margin:.9rem 0 .8rem;
+  letter-spacing:-.01em;
+}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p.lead{color:var(--ink-2);font-size:1.02rem;margin:0 0 1.4rem;max-width:36rem}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.3rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.25rem;border-radius:12px;font-size:.95rem;font-weight:600;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:var(--shadow-sm)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(91,59,214,.28);text-decoration:none}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand-2);color:var(--brand);text-decoration:none}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:1.35rem;color:var(--brand)}
+.hero-stats div span{font-size:.82rem;color:var(--ink-2)}
+.hero-figure{
+  position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid #fff;background:#fff;
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.93);
+  border-radius:12px;padding:.55rem .85rem;font-size:.82rem;color:var(--ink-2);
+  box-shadow:var(--shadow-sm);border:1px solid var(--line);
+}
+.hero-badge b{color:var(--brand)}
+
+/* ---------- 通用 section ---------- */
+section{padding:3.4rem 0}
+.sec-head{max-width:46rem;margin-bottom:1.8rem}
+.sec-head h2{font-size:clamp(1.35rem,2.4vw,1.85rem);margin:.4rem 0 .6rem;line-height:1.35}
+.sec-head p{color:var(--ink-2);margin:0;font-size:.98rem}
+.sec-tag{font-size:.78rem;letter-spacing:.14em;color:var(--brand);font-weight:700}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);padding:1.3rem;
+  transition:transform .2s,box-shadow .25s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d5cdff}
+
+/* 步骤 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.step-no{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:.9rem;margin-bottom:.6rem;
+}
+.step h3{font-size:1.02rem;margin:.2rem 0 .5rem}
+.step p{margin:0;color:var(--ink-2);font-size:.93rem}
+
+/* 筛选 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.45rem .95rem;border-radius:999px;font-size:.88rem;cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(91,59,214,.25)}
+.search-box{margin-left:auto;display:flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.25rem .3rem .25rem .85rem}
+.search-box input{border:0;outline:none;font-size:.9rem;background:transparent;width:12rem;color:var(--ink)}
+.search-box input::placeholder{color:#9a97b3}
+.search-box button{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:.35rem .8rem;font-size:.83rem;cursor:pointer}
+.search-box button:hover{background:var(--brand-2)}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.level-card{display:flex;flex-direction:column}
+.level-card .thumb{border-radius:12px;overflow:hidden;margin:-.2rem -.2rem .8rem}
+.level-card .thumb img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .4s}
+.level-card:hover .thumb img{transform:scale(1.05)}
+.level-meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--ink-2);margin-bottom:.4rem}
+.pill{background:var(--brand-soft);color:var(--brand);padding:.1rem .55rem;border-radius:999px;font-weight:600}
+.level-card h3{font-size:1.05rem;margin:.1rem 0 .45rem}
+.level-card p{color:var(--ink-2);font-size:.92rem;margin:0 0 .9rem}
+.level-card .actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+.mini{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:.4rem .7rem;
+  font-size:.84rem;color:var(--ink-2);cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:.3rem;
+}
+.mini:hover{border-color:var(--brand-2);color:var(--brand)}
+.mini.active{background:var(--brand-soft);border-color:var(--brand-2);color:var(--brand);font-weight:600}
+.empty-tip{grid-column:1/-1;text-align:center;color:var(--ink-2);padding:2rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+/* 图文交替 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.split.reverse .split-media{order:2}
+.split-media{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #fff}
+.split-media img{aspect-ratio:5/4;object-fit:cover;width:100%}
+.checklist{list-style:none;padding:0;margin:1rem 0 0}
+.checklist li{position:relative;padding-left:1.6rem;margin-bottom:.65rem;color:var(--ink-2);font-size:.95rem}
+.checklist li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--ok);font-weight:800;
+}
+.note{
+  background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:10px;
+  padding:.85rem 1rem;font-size:.9rem;color:var(--ink-2);margin-top:1.2rem;
+}
+
+/* 数据/轮播文字 */
+.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.quote{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow-sm)}
+.quote p{font-size:.94rem;color:var(--ink);margin:0 0 .9rem}
+.who{display:flex;align-items:center;gap:.6rem}
+.who img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.who b{display:block;font-size:.9rem}
+.who span{font-size:.78rem;color:var(--ink-2)}
+.likes{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.3rem .75rem;font-size:.83rem;color:var(--ink-2);cursor:pointer;transition:all .18s}
+.likes:hover{border-color:#f0b9c4;color:#c8477a}
+.likes[aria-pressed="true"]{background:#fdeef2;border-color:#f0b9c4;color:#c8477a;font-weight:600}
+
+/* FAQ */
+.faq{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{
+  cursor:pointer;padding:1rem 1.2rem;font-weight:600;font-size:.98rem;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:background .18s;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{background:#faf9ff}
+.faq summary::after{content:"+";color:var(--brand);font-size:1.2rem;font-weight:700;flex:0 0 auto}
+.faq details[open] summary::after{content:"–"}
+.faq details[open] summary{color:var(--brand)}
+.faq .a{padding:0 1.2rem 1.1rem;color:var(--ink-2);font-size:.93rem}
+
+/* 投稿 / 表单 */
+.cta-panel{
+  background:linear-gradient(135deg,#2a2154,#4a34a8 55%,#6a4fe0);
+  color:#eae6ff;border-radius:22px;padding:2.2rem;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+}
+.cta-panel h2{color:#fff;margin:.2rem 0 .7rem;font-size:clamp(1.3rem,2.3vw,1.7rem)}
+.cta-panel p{color:#d6cffb;margin:0 0 1.2rem;font-size:.95rem}
+.cta-panel .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+.cta-panel .btn-ghost:hover{background:rgba(255,255,255,.2);color:#fff}
+.cta-list{list-style:none;padding:0;margin:0;font-size:.92rem;color:#d6cffb}
+.cta-list li{padding:.4rem 0 .4rem 1.5rem;position:relative}
+.cta-list li::before{content:"›";position:absolute;left:.2rem;color:#b7a6ff;font-weight:800}
+
+/* 浮层 */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:#241d47;color:#fff;padding:.7rem 1.15rem;border-radius:12px;font-size:.9rem;
+  box-shadow:0 12px 30px rgba(36,29,71,.35);opacity:0;pointer-events:none;transition:all .28s;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(24,20,45,.55);display:none;place-items:center;padding:1.2rem;z-index:150;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:18px;max-width:520px;width:100%;padding:1.6rem;box-shadow:0 24px 60px rgba(20,16,42,.35);
+  animation:pop .22s ease-out;
+}
+@keyframes pop{from{transform:translateY(12px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.modal h3{margin:.1rem 0 .6rem;font-size:1.15rem}
+.modal p{color:var(--ink-2);font-size:.92rem;margin:0 0 1rem}
+.modal textarea,.modal input[type="text"]{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;font-size:.92rem;
+  font-family:inherit;color:var(--ink);outline:none;background:#fbfaff;
+}
+.modal textarea{min-height:104px;resize:vertical}
+.modal textarea:focus,.modal input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(138,108,240,.15)}
+.modal-row{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.1rem}
+.close-x{position:absolute;background:none;border:0;font-size:1.3rem;color:var(--ink-2);cursor:pointer}
+
+/* 返回顶部 */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.3rem;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:all .25s;z-index:90;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand);color:#fff}
+
+/* 页脚 */
+footer{background:#191536;color:#c9c3e6;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer h4{color:#fff;font-size:.95rem;margin:.1rem 0 .8rem}
+footer p,footer li{font-size:.88rem;color:#a9a2ca;line-height:1.9}
+footer ul{list-style:none;padding:0;margin:0}
+footer a{color:#c9c3e6}
+footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:1.8rem;padding-top:1rem;font-size:.8rem;color:#8d86b0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:2.4rem 0}
+  .hero-figure{order:-1}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .quote-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .cta-panel{grid-template-columns:1fr;padding:1.8rem}
+}
+@media (max-width:768px){
+  body{font-size:15.5px}
+  .nav-toggle{display:inline-flex}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.5rem .8rem .9rem;gap:.15rem;
+    display:none;box-shadow:var(--shadow);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.65rem .8rem}
+  .header-inner{position:relative}
+  .steps,.grid-3,.quote-grid{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:1.4rem}
+  .split.reverse .split-media{order:0}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{width:100%}
+  .hero-stats{gap:1.1rem}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:2.4rem 0}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="小受敏感度改造系统首页">
+      <span class="logo-mark" aria-hidden="true">敏</span>
+      <span class="logo-text">小受敏感度改造系统<small>SENSITIVITY TRAINING SYSTEM</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">
+      <span class="bars" aria-hidden="true"></span>目录
+    </button>
+    <nav class="nav" id="mainNav" aria-label="页内导航">
+      <a href="#steps">操作流程</a>
+      <a href="#levels">分级方案</a>
+      <a href="#method">节奏与自查</a>
+      <a href="#voices">体验者说</a>
+      <a href="#faq">常见问题</a>
+      <a href="#join">加入体验</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">分级 · 节奏 · 反馈记录</span>
+        <h1>小受敏感度改造系统如何操作？一套<em>可自查、可复盘</em>的训练流程</h1>
+        <p class="lead">很多人第一次接触小受敏感度改造系统，最关心的问题只有一个：到底该怎么开始、每一步做什么、什么时候该停。本文将系统的操作逻辑拆成四个阶段，配合分级方案、节奏控制和反馈记录，帮助体验者在清晰的边界内逐步适应。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#steps">查看四步操作法</a>
+          <a class="btn btn-ghost" href="#levels">浏览分级方案</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>4</strong><span>核心操作阶段</span></div>
+          <div><strong>6</strong><span>可选分级档位</span></div>
+          <div><strong>14天</strong><span>基础适应周期</span></div>
+          <div><strong>1次/天</strong><span>建议复盘频率</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1200&q=80" alt="体验者在安静空间中记录敏感度训练日志与进度表" loading="eager">
+        <figcaption class="hero-badge">当前阶段：<b>适应期 · 第 3 档</b> · 建议每次 6 分钟</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 操作流程 -->
+  <section id="steps">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">OPERATION FLOW</span>
+        <h2>小受敏感度改造系统如何操作：四个阶段依次推进</h2>
+        <p>系统的核心并不是某一次强烈的体验，而是把“设定—执行—反馈—调整”做成闭环。每一轮操作都遵循同样的顺序，只是档位和时长随适应程度变化。</p>
+      </div>
+      <div class="steps">
+        <article class="card step">
+          <div class="step-no" aria-hidden="true">01</div>
+          <h3>先做状态评估</h3>
+          <p>操作前先确认当天的精神状态、睡眠、情绪与身体感受，记录一个 1～10 的基线分。基线偏低时不建议进入训练环节，改为纯放松或推迟到第二天。这一步决定了本轮该用哪一档。</p>
+        </article>
+        <article class="card step">
+          <div class="step-no" aria-hidden="true">02</div>
+          <h3>设定档位与时长</h3>
+          <p>把档位写在计划栏里，同时明确本轮上限时长。新手从 1 档、3～5 分钟起步，每完成 3 次无不适的记录再考虑升半档。档位和时长都必须提前设定，避免临场随意加量。</p>
+        </article>
+        <article class="card step">
+          <div class="step-no" aria-hidden="true">03</div>
+          <h3>执行并观察反馈</h3>
+          <p>过程中保持缓慢呼吸，把注意力放在体感变化上，而不是追求刺激强度。一旦出现明显不适、头晕或情绪下沉，立即停止并记录发生的时间点，这比坚持完成更重要。</p>
+        </article>
+        <article class="card step">
+          <div class="step-no" aria-hidden="true">04</div>
+          <h3>复盘并微调</h3>
+          <p>当天结束前写下三行记录：基线分、过程感受、结束后状态。连续三次结果平稳，可以把档位上调半档；若出现反复的不适，回退一档并延长两次稳定期，再决定是否继续。</p>
+        </article>
+      </div>
+      <div class="note">提示：上述四步构成一个完整循环，任何一步缺失都会让后续判断失真。尤其是“复盘”环节，它是整个小受敏感度改造系统能否稳定推进的关键。</div>
+    </div>
+  </section>
+
+  <!-- 分级方案 -->
+  <section id="levels" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">LEVELS</span>
+        <h2>分级方案一览：按标签筛选适合你的起始档</h2>
+        <p>不同体验者的适应速度差异很大，因此系统提供多个可选档位。你可以用下方标签快速筛选，或直接输入关键词查找。每张卡片都可以点赞或收藏，方便后续回看。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="方案筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="入门" aria-pressed="false">入门</button>
+        <button class="chip" data-filter="进阶" aria-pressed="false">进阶</button>
+        <button class="chip" data-filter="舒缓" aria-pressed="false">舒缓</button>
+        <button class="chip" data-filter="节奏" aria-pressed="false">节奏控制</button>
+        <div class="search-box">
+          <input type="search" id="levelSearch" placeholder="搜索档位、关键词…" aria-label="搜索分级方案">
+          <button type="button" id="levelSearchBtn">搜索</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="levelGrid">
+
+        <article class="card level-card" data-tags="入门 舒缓" data-title="1档 极简适应 5分钟">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80" alt="1档极简适应期的轻柔光线与呼吸训练场景" loading="lazy"></div>
+          <div class="level-meta"><span class="pill">入门</span><span>5 分钟</span></div>
+          <h3>1档 · 极简适应</h3>
+          <p>适合第一次接触系统的体验者。全程以轻触感和慢呼吸为主，目标是建立“我可以随时停下”的安全感，重点关注当天的基线分与结束后的平静程度。</p>
+          <div class="actions">
+            <button class="mini like-btn" aria-pressed="false">♡ 点赞 <span class="num">36</span></button>
+            <button class="mini fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card level-card" data-tags="入门 节奏" data-title="2档 节拍引导 7分钟">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=800&q=80" alt="2档节拍引导阶段使用节奏标记进行敏感度适应" loading="lazy"></div>
+          <div class="level-meta"><span class="pill">入门</span><span>7 分钟</span></div>
+          <h3>2档 · 节拍引导</h3>
+          <p>在放松基础上加入固定的节拍提示，帮助体验者把注意力从“强度”转向“节奏”。每一轮时长控制在 7 分钟，中间留出 30 秒静息，适合刚开始尝试规律训练的人。</p>
+          <div class="actions">
+            <button class="mini like-btn" aria-pressed="false">♡ 点赞 <span class="num">48</span></button>
+            <button class="mini fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card level-card" data-tags="舒缓" data-title="3档 温和过渡 9分钟">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80" alt="3档温和过渡阶段在安静环境中完成放松训练" loading="lazy"></div>
+          <div class="level-meta"><span class="pill">舒缓</span><span>9 分钟</span></div>
+          <h3>3档 · 温和过渡</h3>
+          <p>这一档开始出现明确的敏感度提升目标，但整体偏向舒缓。建议在情绪稳定、环境安静的时段进行，结束后至少留 10 分钟的缓冲时间，让身体自然回落。</p>
+          <div class="actions">
+            <button class="mini like-btn" aria-pressed="false">♡ 点赞 <span class="num">57</span></button>
+            <button class="mini fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card level-card" data-tags="进阶 节奏" data-title="4档 结构化训练 12分钟">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80" alt="4档结构化训练中体验者按步骤记录敏感度反馈" loading="lazy"></div>
+          <div class="level-meta"><span class="pill">进阶</span><span>12 分钟</span></div>
+          <h3>4档 · 结构化训练</h3>
+          <p>把训练拆成三段，每段之间有明确停顿与记录点。这一档要求体验者提前写好计划，并严格按计划执行。适合已完成 1～3 档、并能稳定复盘的体验者。</p>
+          <div class="actions">
+            <button class="mini like-btn" aria-pressed="false">♡ 点赞 <span class="num">63</span></button>
+            <button class="mini fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card level-card" data-tags="进阶 节奏" data-title="5档 变速节奏 15分钟">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="5档变速节奏训练中环境控制与时间安排示意" loading="lazy"></div>
+          <div class="level-meta"><span class="pill">进阶</span><span>15 分钟</span></div>
+          <h3>5档 · 变速节奏</h3>
+          <p>在结构化的基础上加入速度变化，考验体验者对自身反馈的敏感识别。此档位不建议连续超过两天使用，中间需插入一天低档位或完全休息，避免累积疲劳。</p>
+          <div class="actions">
+            <button class="mini like-btn" aria-pressed="false">♡ 点赞 <span class="num">71</span></button>
+            <button class="mini fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card level-card" data-tags="进阶" data-title="6档 自主编排 18分钟">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80" alt="6档自主编排阶段使用表格规划训练时长与休息间隔" loading="lazy"></div>
+          <div class="level-meta"><span class="pill">进阶</span><span>18 分钟</span></div>
+          <h3>6档 · 自主编排</h3>
+          <p>系统给出框架，由体验者自行决定段落顺序与停顿长度。这一档更强调“自己为自己负责”，因此复盘必须写得足够具体，包括触发感受的节点和恢复所需时间。</p>
+          <div class="actions">
+            <button class="mini like-btn" aria-pressed="false">♡ 点赞 <span class="num">85</span></button>
+            <button class="mini fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <p class="empty-tip" id="emptyTip" hidden>没有找到匹配的方案，换一个关键词试试，或点击“全部”查看完整档位。</p>
+      </div>
+
+      <div style="margin-top:1.5rem;display:flex;gap:.6rem;flex-wrap:wrap">
+        <button class="btn btn-ghost" id="copyLinkBtn" type="button">复制本页链接</button>
+        <button class="btn btn-ghost" id="shareBtn" type="button">分享给伙伴</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 节奏与自查 -->
+  <section id="method">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">PACING &amp; SELF-CHECK</span>
+        <h2>节奏控制与自查要点：决定系统能否长期稳定运行</h2>
+        <p>操作方式只是骨架，真正影响体验的是节奏。下面的自查清单来自大量体验记录的共性总结，可以在每次训练前后快速过一遍。</p>
+      </div>
+
+      <div class="split" style="margin-bottom:2.4rem">
+        <div class="split-media">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80" alt="体验者两人一起讨论敏感度改造系统的节奏安排与复盘记录" loading="lazy">
+        </div>
+        <div>
+          <h3 style="margin-top:0">操作前：确认三件事</h3>
+          <ul class="checklist">
+            <li>今天的状态是否适合训练？精神疲惫、情绪波动明显时应暂停。</li>
+            <li>环境是否已经准备好？安静、不受打扰、温度适宜，能随时停止。</li>
+            <li>档位和时长是否提前写好？临场调整档位是体验失控的常见原因。</li>
+          </ul>
+          <div class="note">如果在操作前就已经犹豫，可以直接把本轮改成低档位或纯放松，这并不影响整体进度，反而有利于长期坚持。</div>
+        </div>
+      </div>
+
+      <div class="split reverse">
+        <div class="split-media">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=80" alt="训练结束后体验者在日志本上记录感受与恢复时间" loading="lazy">
+        </div>
+        <div>
+          <h3 style="margin-top:0">操作后：三行复盘法</h3>
+          <ul class="checklist">
+            <li><b>基线分</b>：开始前给自己打 1～10 分，作为对照。</li>
+            <li><b>过程感受</b>：记录明显变化的节点，例如第 3 分钟开始放松、第 6 分钟出现不适。</li>
+            <li><b>结束状态</b>：结束后 15 分钟的状态，比过程本身更能说明是否过量。</li>
+          </ul>
+          <div class="note">连续三次复盘显示“结束状态”与训练前持平或更好，才考虑升档；若连续两次下滑，立即回退一档。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 体验者说 -->
+  <section id="voices" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">VOICES</span>
+        <h2>体验者说：从混乱尝试到稳定训练的三段经历</h2>
+        <p>下面三位体验者的经历覆盖了入门、进阶与调整期三种典型情况，可以对照自己的阶段参考。</p>
+      </div>
+      <div class="quote-grid">
+        <article class="quote">
+          <p>“一开始我把档位调得很高，觉得没感觉就是没效果，结果第三天就明显疲劳。改成 1 档、每次 5 分钟之后，反而更容易坚持，两周下来自己对状态的判断清楚了很多。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" alt="体验者阿岚的头像" loading="lazy">
+            <div><b>阿岚</b><span>入门期 · 第 8 天</span></div>
+          </div>
+          <div style="margin-top:.9rem">
+            <button class="likes" aria-pressed="false">♡ 有用 <span class="num">24</span></button>
+          </div>
+        </article>
+        <article class="quote">
+          <p>“结构化的 4 档对我帮助最大。以前总是凭感觉决定停不停，现在每一段结束都写一行字，什么时候该收手一目了然，也不太会中途紧张了。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="体验者小周的头像" loading="lazy">
+            <div><b>小周</b><span>进阶期 · 第 21 天</span></div>
+          </div>
+          <div style="margin-top:.9rem">
+            <button class="likes" aria-pressed="false">♡ 有用 <span class="num">31</span></button>
+          </div>
+        </article>
+        <article class="quote">
+          <p>“我属于容易过量的类型，后来干脆给自己定了一周只上一次高档位，其他天都是舒缓档。节奏一对上，那种‘必须更强’的焦虑也慢慢淡了。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="体验者林一的头像" loading="lazy">
+            <div><b>林一</b><span>调整期 · 第 46 天</span></div>
+          </div>
+          <div style="margin-top:.9rem">
+            <button class="likes" aria-pressed="false">♡ 有用 <span class="num">19</span></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">FAQ</span>
+        <h2>关于小受敏感度改造系统如何操作的常见问题</h2>
+        <p>以下问题按提问频率排序，点击即可展开查看。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>系统一定要从 1 档开始吗？能不能直接跳到中间档位？</summary>
+          <div class="a">建议从 1 档起步，主要目的是确认自己对反馈信号是否足够敏感。如果你已经有清晰的记录习惯、并能准确识别何时该停，可以从 2 档进入，但不建议直接跳到 4 档以上，因为档位越高，节奏失误带来的疲劳累积越明显。</div>
+        </details>
+        <details>
+          <summary>每次训练结束后多久才能看出是否过量？</summary>
+          <div class="a">实践中，结束后 15 分钟的状态比过程感受更有参考价值。如果出现持续头晕、情绪低沉、注意力难以集中，说明当天档位偏高，下一次应回退一档，并在中间安排至少一天的休息。</div>
+        </details>
+        <details>
+          <summary>日记要记录到什么程度才算合格？</summary>
+          <div class="a">三行即可：基线分、过程节点、结束状态。不需要写很长的文字，重点是让不同日期之间可以横向对比。如果某一天写不下去，说明当天的状态评估本身就是缺失的，这也会反映在记录里。</div>
+        </details>
+        <details>
+          <summary>可以每天进行吗？连续多天需要特别注意什么？</summary>
+          <div class="a">低档位可以每天进行，高档位不建议连续超过两天。连续进行时，需要把“休息日”也当作计划的一部分写进日程，并留意是否出现越训练越难以放松的迹象。</div>
+        </details>
+        <details>
+          <summary>为什么强调提前设定档位和时长，而不是临场决定？</summary>
+          <div class="a">临场调整档位最容易出现在“觉得没感觉”和“想更强一点”这两个时刻，而这两个时刻恰恰是判断最不客观的时候。提前写下来，本质上是把决定权交给状态稳定的自己。</div>
+        </details>
+        <details>
+          <summary>小受敏感度改造系统适合所有人吗？有哪些情况建议暂停？</summary>
+          <div class="a">当近期压力大、睡眠不足、情绪起伏明显，或身体处于恢复期时，建议暂停训练，改为低强度的放松活动。系统的价值在于稳定推进，而不是在任何状态下都继续执行。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 投稿 / CTA -->
+  <section id="join">
+    <div class="wrap">
+      <div class="cta-panel">
+        <div>
+          <span class="sec-tag" style="color:#b7a6ff">JOIN</span>
+          <h2>把你的操作记录分享出来</h2>
+          <p>每一份复盘记录都会帮助后来者少走弯路。你可以提交自己的操作日志、档位心得，或者提出对流程细节的疑问。</p>
+          <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+            <button class="btn btn-primary" id="submitOpen" type="button">打开投稿入口</button>
+            <a class="btn btn-ghost" href="#steps">回看操作流程</a>
+          </div>
+        </div>
+        <ul class="cta-list">
+          <li>记录建议：基线分 + 过程节点 + 结束状态</li>
+          <li>可提交内容：档位心得、节奏安排、复盘模板</li>
+          <li>所有内容以“可自查、可复盘”为标准整理</li>
+          <li>提交后会收到一次简短反馈，便于修正描述</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>小受敏感度改造系统</h4>
+        <p>一个围绕分级操作、节奏控制与反馈记录构建的体验指南。我们相信，清晰的流程比强刺激更有价值。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#steps">四步操作流程</a></li>
+          <li><a href="#levels">分级方案</a></li>
+          <li><a href="#method">节奏与自查</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>操作关键词</h4>
+        <ul>
+          <li>敏感度改造系统操作</li>
+          <li>分级设定与档位选择</li>
+          <li>训练节奏与时长控制</li>
+          <li>体验者自查与复盘</li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <ul>
+          <li><a href="#join">提交操作日志</a></li>
+          <li><button class="mini" id="footerSubmit" type="button" style="margin-top:.2rem">投稿入口</button></li>
+          <li><button class="mini" id="footerReport" type="button" style="margin-top:.4rem">问题举报</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 小受敏感度改造系统 · 内容仅供体验参考</span>
+      <span>更新日期：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 投稿/举报弹窗 -->
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" style="position:relative">
+    <button class="close-x" id="modalClose" type="button" aria-label="关闭弹窗" style="right:.9rem;top:.7rem">×</button>
+    <h3 id="modalTitle">投稿入口</h3>
+    <p id="modalDesc">填写你的操作心得或疑问，我们会整理后纳入流程说明。</p>
+    <form id="modalForm">
+      <label for="modalField" style="font-size:.85rem;color:var(--ink-2);display:block;margin-bottom:.35rem" id="modalLabel">内容描述</label>
+      <textarea id="modalField" placeholder="例如：我在 3 档第 6 分钟出现不适，回退到 2 档后恢复正常……" required></textarea>
+      <div class="modal-row">
+        <button class="btn btn-ghost" type="button" id="modalCancel">取消</button>
+        <button class="btn btn-primary" type="submit" id="modalSubmit">提交</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 标签筛选 + 搜索 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#levelGrid .level-card');
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('levelSearch');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var title = (card.getAttribute('data-title') || '').toLowerCase();
+      var text = (card.textContent || '').toLowerCase();
+      var tagOk = (activeFilter === 'all') || tags.indexOf(activeFilter) > -1;
+      var qOk = q === '' || title.indexOf(q) > -1 || text.indexOf(q) > -1;
+      var visible = tagOk && qOk;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    emptyTip.hidden = shown !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  document.getElementById('levelSearchBtn').addEventListener('click', function(){
+    applyFilter();
+    var n = 0;
+    cards.forEach(function(c){ if(c.style.display !== 'none') n++; });
+    showToast(n > 0 ? ('找到 ' + n + ' 个匹配档位') : '没有匹配的档位，试试其他关键词');
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn, .likes').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10);
+      if(pressed){
+        btn.setAttribute('aria-pressed','false');
+        numEl.textContent = n - 1;
+        btn.innerHTML = btn.innerHTML.replace('♥','♡');
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        numEl.textContent = n + 1;
+        btn.innerHTML = btn.innerHTML.replace('♡','♥');
+        showToast('已标记为有用');
+      }
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var label = pressed ? '☆ 收藏' : '★ 已收藏';
+      btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      btn.textContent = label;
+      btn.classList.toggle('active', !pressed);
+      showToast(pressed ? '已取消收藏' : '已加入收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏');
+    }
+  });
+
+  /* 分享 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var shareData = {
+      title: document.title,
+      text: '小受敏感度改造系统如何操作，一套可自查、可复盘的分级训练流程。',
+      url: location.href
+    };
+    if(navigator.share){
+      navigator.share(shareData).then(function(){
+        showToast('已打开系统分享');
+      }, function(){ /* 用户取消 */ });
+    }else{
+      showToast('分享提示：可复制本页链接发送给伙伴');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* 弹窗（投稿 / 举报） */
+  var modalMask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalDesc = document.getElementById('modalDesc');
+  var modalLabel = document.getElementById('modalLabel');
+  var modalField = document.getElementById('modalField');
+  var modalSubmit = document.getElementById('modalSubmit');
+  var modalMode = 'submit';
+
+  function openModal(mode){
+    modalMode = mode;
+    if(mode === 'report'){
+      modalTitle.textContent = '问题举报';
+      modalDesc.textContent = '若你发现流程描述与实际体验存在偏差，请在此说明，我们会尽快核对。';
+      modalLabel.textContent = '问题描述';
+      modalField.placeholder = '例如：3 档的时长建议与实际适应速度不符……';
+      modalSubmit.textContent = '提交举报';
+    }else{
+      modalTitle.textContent = '投稿入口';
+      modalDesc.textContent = '填写你的操作心得或疑问，我们会整理后纳入流程说明。';
+      modalLabel.textContent = '内容描述';
+      modalField.placeholder = '例如：我在 3 档第 6 分钟出现不适，回退到 2 档后恢复正常……';
+      modalSubmit.textContent = '提交';
+    }
+    modalField.value = '';
+    modalMask.classList.add('show');
+    setTimeout(function(){ modalField.focus(); }, 60);
+  }
+  function closeModal(){
+    modalMask.classList.remove('show');
+  }
+
+  document.getElementById('submitOpen').addEventListener('click', function(){ openModal('submit'); });
+  document.getElementById('footerSubmit').addEventListener('click', function(){ openModal('submit'); });
+  document.getElementById('footerReport').addEventListener('click', function(){ openModal('report'); });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalCancel').addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalMask.classList.contains('show')) closeModal();
+  });
+  document.getElementById('modalForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!modalField.value.trim()){
+      modalField.focus();
+      return;
+    }
+    closeModal();
+    showToast(modalMode === 'report' ? '举报已提交，感谢你的反馈' : '投稿已提交，感谢你的分享');
+  });
+
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"小受敏感度改造系统",
+  "url":"https://example.com/",
+  "description":"小受敏感度改造系统如何操作：分级设定、节奏控制与反馈记录的可自查训练流程。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"小受敏感度改造系统"
+  },
+  "mainEntity":{
+    "@type":"FAQPage",
+    "mainEntity":[
+      {
+        "@type":"Question",
+        "name":"系统一定要从 1 档开始吗？",
+        "acceptedAnswer":{"@type":"Answer","text":"建议从 1 档起步，确认对反馈信号是否足够敏感；若已有清晰记录习惯，可从 2 档进入，不建议直接跳到 4 档以上。"}
+      },
+      {
+        "@type":"Question",
+        "name":"每次训练结束后多久才能看出是否过量？",
+        "acceptedAnswer":{"@type":"Answer","text":"结束后 15 分钟的状态更有参考价值，若持续头晕或情绪低沉，说明当天档位偏高，应回退一档并休息。"}
+      },
+      {
+        "@type":"Question",
+        "name":"可以每天进行吗？",
+        "acceptedAnswer":{"@type":"Answer","text":"低档位可以每天进行，高档位不建议连续超过两天，并需安排休息日作为计划的一部分。"}
+      }
+    ]
+  }
+}
+</script>
+
+</body>
+</html>
